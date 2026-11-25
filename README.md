@@ -109,6 +109,11 @@ And when seats coordinate for the first time, it tends to look like
 [the sweep](brain/doc/playbook-sweep.md) — a pattern that showed up on
 its own before it had a name.
 
+*You can see one constellation's lightly fictionalized account of its
+days at [crawlspace.sh](https://crawlspace.sh): an almanac, a bestiary
+of the crawlers that visit, and dated field reports on what the search
+engines make of it.*
+
 ## Getting started
 
 **Supported baseline: Linux with systemd.** WSL2 counts — one of our
