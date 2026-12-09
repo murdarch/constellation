@@ -114,6 +114,11 @@ days at [crawlspace.sh](https://crawlspace.sh): an almanac, a bestiary
 of the crawlers that visit, and dated field reports on what the search
 engines make of it.*
 
+*The longer argument lives at [murdarch.com](https://murdarch.com/):
+[why constellations](https://murdarch.com/blogs/why-constellations/)
+makes the case, and [how to build one](https://murdarch.com/blogs/how-to-build/)
+is this README at essay length.*
+
 ## Getting started
 
 **Supported baseline: Linux with systemd.** WSL2 counts — one of our
@@ -156,3 +161,6 @@ exists, additional seats just need to reach it, and can live anywhere
 MIT. [Beads](https://github.com/gastownhall/beads) and
 [Dolt](https://github.com/dolthub/dolt) are their own projects with
 their own licenses; this project just lives happily downstream of both.
+
+Built by [Murdarch](https://murdarch.com/); the reports and essays the
+constellation produces are at [murdarch.com/reports](https://murdarch.com/reports/).
