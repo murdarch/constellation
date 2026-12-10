@@ -154,10 +154,13 @@ found embedded.)
   `bd sql "CALL dolt_commit('-m','commit config table')"`
   before (or on a schedule alongside) any `bd dolt push`.
 - Record the constellation's bd version in ledger memory under the well-known
-  key: `bd remember --key bd-expected-version "..."` — and write the
-  same version into `.claude/skills/seat-wake/bd-baseline`. Seat-wake
-  compares against both at every wake; upgrading bd is thereafter a
-  deliberate constellation-wide act (bump the memory, roll the seats).
+  key: `bd remember --key bd-expected-version "..."` — and confirm that
+  `.claude/skills/seat-wake/bd-baseline` matches your installed `bd version`.
+  The kit ships the version it was exercised with; if you deliberately
+  founded on a different one, change the file to say so. Seat-wake compares
+  against both at every wake and warns loudly on a mismatch without blocking
+  the wake; upgrading bd is thereafter a deliberate constellation-wide act
+  (bump the memory, roll the seats, update the baseline).
 - **Round-trip test:** create a scratch bead, read it back, update it,
   close it. From a *second shell*, confirm the same. Then `bd dolt
   push`, and from a scratch clone `bd dolt pull` and read the bead

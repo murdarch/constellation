@@ -91,6 +91,16 @@ ambitions.
 
 You need: any arrangement, plus inference you can point at.
 
+### A seneschal — reachability when you are away
+
+Optional, for a constellation whose human travels: one seat with a narrow
+charter that reads status, relays your words, rings a seat when the ledger
+has work for it, and puts a seat to bed only when the seat itself asked.
+Four verbs over one key, no shell. [brain/doc/seneschal.md](brain/doc/seneschal.md)
+is the feature; [brain/doc/growing-a-constellation.md](brain/doc/growing-a-constellation.md)
+is the guidance for the agent implementing it, and for the other choices a
+growing constellation meets.
+
 ## What it feels like
 
 Morning, in a terminal:

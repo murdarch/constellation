@@ -73,6 +73,32 @@ the constitution prefers handing off sharp to limping into compaction.
    they offered to sit with the day's work first, that conversation
    happens before this step, not instead of it.
 
+8. **Go to bed** *(optional; only in a constellation that has adopted the
+   Seneschal arrangement, see `brain/doc/seneschal.md`).* A handed-off
+   session left open pays for its whole stale context at the next wake, but
+   a session cannot type `/clear` to itself. So bedtime is requested, not
+   self-executed: as your very last act, AFTER step 5's push has succeeded
+   and nothing awaits the human's reply, write the bedtime sentinel:
+
+   ```bash
+   transcript=$(tools/seneschal/current-transcript.sh <your-name>) &&
+   [ -n "$transcript" ] &&
+   { git log -1 --format=%H -- brain/diaries/<your-name>.md
+     tools/seneschal/generation-id.sh "$transcript"
+   } > ~/.seats/<your-name>.bedtime
+   ```
+
+   Line 1 is the commit that touched YOUR diary (not `HEAD`: a handoff may
+   make further path-limited commits after it), which binds this bedtime to
+   this handoff; line 2 is your session's generation token, which binds it
+   to THIS session. The Seneschal's release helper re-checks both, plus
+   that no human has spoken since, before it types `/clear`; it refuses
+   otherwise, and a sentinel for a session that no longer exists expires
+   on its own. If the push in step 5 failed, do NOT write the sentinel:
+   report the blockage and stay up. A clear without a pushed diary destroys
+   the record. If the human is still talking, you are not asleep; write it
+   only when goodnight is truly the last word.
+
 ## Notes
 
 - Emergencies happen; being hard-exited once in a while is life. If you
