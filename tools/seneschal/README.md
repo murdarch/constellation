@@ -23,7 +23,7 @@ this repository.
 | `doorbell.py` | Seneschal, on a timer | event journal to durable outbox to attributed nudge; ack on `VERIFIED` only |
 | `bedtime-release.sh` | target seat, via `release` | re-verify a bedtime sentinel and type `/clear` only if everything holds |
 | `late-word-check.py` | target seat | did a human speak after the sentinel? 0 no, 1 yes, 2 cannot tell |
-| `tests/run.sh` | anywhere | 73 offline checks; exit 0 means they pass |
+| `tests/run.sh` | anywhere | 161 offline checks; exit 0 means they pass |
 
 ## Install, in order
 

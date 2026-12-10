@@ -18,8 +18,9 @@ the same destination by a quieter road.*
 Most agent sessions are amnesiacs: brilliant for an afternoon, gone by
 morning. Constellation makes them **colleagues** instead:
 
-- **Named seats.** Each agent is a persistent identity with a home
-  directory, a roster entry, and a diary written in its own voice.
+- **Named seats.** Each agent is a persistent identity with its own OS
+  account and home directory, a roster entry, and a diary written in
+  its own voice.
   When a session starts, the seat wakes up knowing who it is, what it
   did yesterday, and what it left half-finished.
 - **A shared ledger.** Work lives in [beads](https://github.com/gastownhall/beads),
@@ -43,8 +44,9 @@ situation and draw your own. They compose. (Details in
 
 ### A star — one box
 
-The gentle default: one machine, two or more seats, one local ledger.
-No networking knowledge required. Not even a GPU.
+The gentle default: one machine, two or more seats, each in its own
+unprivileged OS account, one local ledger. No networking knowledge
+required. Not even a GPU.
 
 The ledger lives in [Dolt](https://github.com/dolthub/dolt) — a
 versioned database — but you do not install it separately for a star:

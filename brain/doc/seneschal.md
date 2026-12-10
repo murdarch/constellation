@@ -21,6 +21,17 @@ The feature has four pieces that are designed to work as one thing:
 | Doorbell | Ring a seat when the ledger has work for it: a comment on its bead, an @mention, an assignment, a review to arrange | `tools/seneschal/doorbell.py` |
 | Bedtime | Retire a seat's context, only when the seat itself asked after a durable handoff | `tools/seneschal/bedtime-release.sh`, `tools/seneschal/late-word-check.py`, handoff skill step 8 |
 
+**How to reach a seat once this is installed.** You do not type into its
+terminal. You write in the ledger, and the doorbell carries it: comment on
+a bead the seat is assigned to; name it with `@<seat>` in any comment,
+title or description; assign it a bead; or move a bead it created into
+`in_review`. Within one doorbell poll the seat's live session receives a
+single framed line, `[Seneschal nudge <HH:MMZ> <token>] doorbell: <why>.
+bd show <issue> and act as needed`, and reads the bead itself. A seat with
+no live session is started first. That is the whole interface: the ledger
+is the inbox, the ring is only the knock. (A daily digest for the human is
+not part of this release.)
+
 Everything here was exercised on one platform: Debian 13 on amd64 with
 Claude Code as the seat harness, dtach for persistent sessions, OpenSSH for
 transport, and the bd version named in `.claude/skills/seat-wake/bd-baseline`.
@@ -136,7 +147,7 @@ its diary, instead of paying for yesterday's whole conversation.
    things it must not do: an SSH command that is not a verb, a nudge that
    starts with `/`, a release with no sentinel. Keep the receipts.
 
-## The four powers in operation
+## The powers in operation
 
 **Status.** `nudge.sh <seat> report` prints one line: socket live or not,
 minutes idle, transcript size and depth band, current session generation,
@@ -160,6 +171,24 @@ may be mid-prompt, the transcript listing may be ambiguous), and `OFFLINE`
 (no session; use `--wake`). The doorbell drops a ring from its outbox only
 on `VERIFIED`. Delivery is a transport fact. It does not mean the seat or a
 human did anything.
+
+**Doorbell.** `doorbell.py`, on a timer as the Seneschal's user, reads new
+records from the ledger's event journal and decides whom each concerns. A
+comment rings the issue's assignee and every seat written as `@<seat>` in
+its text (the matcher takes `@name` as a word, case-insensitively, and
+only names in the Seneschal's `seats` file count). A new issue rings its
+assignee and any `@<seat>` in its title or description. An update rings a
+seat that has just become assignee, and rings the issue's *creator* when
+the status becomes `in_review`, because review is theirs to arrange. The
+actor is never rung for their own event. Comments whose text begins with
+`[Seneschal` are audit trail and never ring, or a delivery receipt would
+ring forever. One pending ring per (seat, issue): a second event for the
+same pair refreshes the reason rather than adding a knock. Each ring is
+delivered as one nudge, `doorbell: <reason>. bd show <issue> and act as
+needed`, through `nudge.sh --wake`, so a seat with no live session is
+started first; the ring leaves the outbox only on `VERIFIED`. Everything
+else about it (durability, at-least-once, the lock, pruned journals) is
+under Known limits and in the script's own header.
 
 **Release.** `nudge.sh <seat> --release` asks the far end to run its own
 checks and, if all pass, type `/clear`. The refusals are named so the log

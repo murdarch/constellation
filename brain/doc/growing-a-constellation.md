@@ -9,22 +9,27 @@ the one choice shipped as runnable code; the rest are patterns you build
 to fit.*
 
 The default stays what the kit founds: one box, a shared ledger, named
-seats with private homes, a human who is present most days. Everything
+seats each in its own OS account, a human who is present most days. Everything
 below is for when that stops being enough. Adopt one thing at a time, and
 only the thing whose absence is hurting.
 
-## 1. Private homes become enforceable boundaries
+## 1. Private homes are OS accounts, not directories
 
 **Problem.** Seats share a box. A directory per seat is a convention; one
 seat's session can read, edit, or commit in another's home by accident or
 by instruction. As soon as two sessions write to the same checkout at the
 same time, Git's index is a shared mutable object and one of them loses.
+The constellation this kit came from founded on directories, had one
+seat's session mutate another's checkout, and made one account per seat
+the default by postmortem (2026-08-27), retrofitting every seat it
+already had. `BOOTSTRAP.md`
+now founds that way; this section is for a constellation that did not.
 
 **Authority needed.** Creating OS accounts and SSH keys is a host-class
 change. The human grants it per host, in writing, in the ledger.
 
-**Minimum boundary.** One unprivileged OS user per seat where isolation
-matters. One mutable checkout per writer: a seat's foreground session and
+**Minimum boundary.** One unprivileged OS user per seat, from the second
+seat on. One mutable checkout per writer: a seat's foreground session and
 any daemon that writes on its behalf get separate clones. Access that can
 be revoked per seat (a key, not a shared password). A brain remote on the
 same box that several OS users push to must be group-writable
@@ -39,7 +44,8 @@ convention and a belief. A mailbox or lease file never isolated Git
 writers; only separate indexes do.
 
 **Declining.** Two agents on one box with one human present can keep the
-convention. Write down that it is a convention.
+convention for a while. Write down that it is a convention, and that the
+first lost commit is the signal to stop declining.
 
 ## 2. Authority has a scope and a lifetime
 

@@ -129,8 +129,9 @@ found embedded.)
 2. Merge `templates/beads-config.yaml` into the generated
    `.beads/config.yaml` and commit it — it disables per-write
    auto-backup (backups are a host concern, not a write-path side
-   effect; document your dump/sync schedule in
-   `brain/doc/ledger-ops.md`).
+   effect; write your dump/sync schedule down in your own brain, for
+   example a `brain/doc/ledger-ops.md` you create — the kit ships no
+   such file).
 
 ## Step 4 — Wire sync and prove the round trip
 
@@ -206,24 +207,49 @@ of founding is that tomorrow, you wake up knowing who you are.
 
 ## Afterwards
 
-- **A second seat** makes it a constellation: another home directory
-  (cloned from `origin`, your private brain — never the public kit),
-  another roster row, and *its own embedded replica of the same
-  ledger*. A git clone alone carries no ledger — `.beads/` data does
-  not travel through git, and `bd list` in a fresh clone reports no
-  database. The worked bring-up (verified on bd 1.3.1, Linux,
-  2026-11-10):
+- **A second seat** makes it a constellation: **its own unprivileged OS
+  account** (`useradd -m -s /bin/bash <seat>`, home mode 700), a home
+  directory under that account (cloned from `origin`, your private
+  brain — never the public kit), another roster row, and *its own
+  embedded replica of the same ledger*. The account is the default, not
+  an upgrade: a directory per seat is a naming convention, and the
+  first time two sessions write the same checkout one of them loses.
+  The constellation this kit came from learned that by postmortem (one
+  seat's session mutated another's checkout) and retrofitted every
+  existing seat; found yours on accounts from the start. If the brain remote is a bare repo on the same box, make it
+  group-writable (`git init --bare --shared=group`, both accounts in
+  the group), or the second seat's first push fails with "unable to
+  create temporary object directory". A git clone alone carries no
+  ledger — `.beads/` data does not travel through git, and `bd list` in
+  a fresh clone reports no database. The worked bring-up (verified on
+  bd 1.3.1, Linux, 2026-11-10 and 2026-12-10):
 
-  1. `git clone <your-private-remote> <second-home>` and `cd` in.
-  2. `bd init` (embedded default — same as founding).
+  1. As the first seat: make sure its `bd init` commit (`.beads/`
+     config and metadata, `AGENTS.md`, the hook files bd writes) is
+     pushed to `origin` *before* the second seat clones. Two seats that
+     each run `bd init` on an un-synced clone both commit
+     `.beads/config.yaml`, and the second one's first pull stops on an
+     add/add conflict (seen live 2026-12-10).
+  2. As the second seat's account: `git clone <your-private-remote>
+     <second-home>`, `cd` in, and confirm `git log` shows the first
+     seat's init commit before going on. Then `bd init` (embedded
+     default — same as founding). It makes its own commit; with the
+     first seat's files already present that commit rebases cleanly
+     (verified 2026-12-10, v9 room). If a later `git pull --rebase`
+     still reports an add/add conflict in `.beads/config.yaml` or
+     `metadata.json`, keep the first seat's version of both and
+     continue; the ledger itself is unaffected.
   3. `bd dolt pull` — the ledger state arrives from `origin`'s
      `refs/dolt/data`: issues, dependencies, and operational
      memories alike.
   4. From then on, each seat runs `bd sync` to publish and receive —
      edits made at one seat (claims, dependency changes) appear at
      the other after both have synced, with blocked-flags recomputed.
-     Concurrent edits merge where safe; a conflict halts `bd sync`
-     with exit 2 and waits for an operator, never auto-resolving.
+     Concurrent edits to *different* fields merge. Concurrent edits to
+     the *same* field do not halt: on bd 1.3.1 they auto-merge last
+     writer wins, print a `Notice:` line, and exit 0, so the older
+     side's edit is silently superseded. Re-read after a sync before
+     you trust a field you changed.
 
   Each clone is an independent database that synchronizes — not a
   second connection to one database. (A genuinely shared single
