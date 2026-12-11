@@ -23,10 +23,11 @@ The feature has four pieces that are designed to work as one thing:
 
 **How to reach a seat once this is installed.** You do not type into its
 terminal. You write in the ledger, and the doorbell carries it: comment on
-a bead the seat is assigned to; name it with `@<seat>` in any comment,
-title or description; assign it a bead; or move a bead it created into
-`in_review`. Within one doorbell poll the seat's live session receives a
-single framed line, `[Seneschal nudge <HH:MMZ> <token>] doorbell: <why>.
+a bead the seat is assigned to; name it with `@<seat>` in any comment, or
+in the title or description of a *new* bead (an `@<seat>` added later to
+an existing bead's title or description rings nobody; use a comment);
+assign it a bead; or move a bead it created into `in_review`. Within one
+doorbell poll the seat's live session receives a single framed line, `[Seneschal nudge <HH:MMZ> <token>] doorbell: <why>.
 bd show <issue> and act as needed`, and reads the bead itself. A seat with
 no live session is started first. That is the whole interface: the ledger
 is the inbox, the ring is only the knock. (A daily digest for the human is

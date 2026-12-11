@@ -219,8 +219,14 @@ of founding is that tomorrow, you wake up knowing who you are.
   existing seat; found yours on accounts from the start. If the brain remote is a bare repo on the same box, make it
   group-writable (`git init --bare --shared=group`, both accounts in
   the group), or the second seat's first push fails with "unable to
-  create temporary object directory". A git clone alone carries no
-  ledger — `.beads/` data does not travel through git, and `bd list` in
+  create temporary object directory". Group write is not Git trust:
+  Git refuses to read a repository owned by another OS user ("detected
+  dubious ownership"), so every account other than the bare repo's
+  owner must trust that one exact path once:
+  `git config --global --add safe.directory /home/<first-seat>/constellation-brain.git`
+  (the real path, never `*`). A hosted private remote with one deploy
+  key per seat avoids both problems and is what the constellation this
+  kit came from uses. A git clone alone carries no ledger — `.beads/` data does not travel through git, and `bd list` in
   a fresh clone reports no database. The worked bring-up (verified on
   bd 1.3.1, Linux, 2026-11-10 and 2026-12-10):
 

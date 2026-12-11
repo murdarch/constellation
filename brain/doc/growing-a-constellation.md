@@ -35,8 +35,12 @@ be revoked per seat (a key, not a shared password). A brain remote on the
 same box that several OS users push to must be group-writable
 (`git init --bare --shared=group`, both users in the group); a bare repo
 owned by the founding user rejects the second seat's first push with an
-"unable to create temporary object directory" error. A negative control run
-and kept: from seat A's account, attempt to write into seat B's home and
+"unable to create temporary object directory" error. Group write does not
+grant Git's trust: a repository owned by another OS user is refused as
+"dubious ownership" until that account trusts the exact path
+(`git config --global --add safe.directory /home/<first-seat>/constellation-brain.git`;
+never a `*` wildcard). A hosted private remote with one key per seat
+sidesteps both. A negative control run and kept: from seat A's account, attempt to write into seat B's home and
 record the denial.
 
 **Failure behaviour.** Without the negative control you have a naming
@@ -199,7 +203,7 @@ dependency, and a memory. Record which arrangement you chose:
 | Arrangement | Where state lives | How a change becomes visible | Concurrent edits | Recover by |
 | --- | --- | --- | --- | --- |
 | Embedded, one seat | the clone's own database | immediately | n/a | restore from `refs/dolt/data` on the remote |
-| Embedded, several seats | each clone's database | explicit push/pull | same-field edits auto-merge at sync, last writer wins, with a `Notice:` line and exit 0; the older side's edit is silently superseded, so re-read after sync (observed on bd 1.3.1; BOOTSTRAP.md's "exit 2 halts" wording is tracked as a known contradiction) | any clone that pulled recently |
+| Embedded, several seats | each clone's database | explicit push/pull | same-field edits auto-merge at sync, last writer wins, with a `Notice:` line and exit 0; the older side's edit is silently superseded, so re-read after sync (observed on bd 1.3.1; BOOTSTRAP.md said "exit 2 halts" until 2026-12-10 and now agrees) | any clone that pulled recently |
 | Shared server | one server, many logins | immediately to all | last writer wins per row; the journal shows order | server backup; clients hold nothing |
 
 **Failure behaviour.** Prescribing "push after every task" to a shared-
